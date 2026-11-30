@@ -15,12 +15,16 @@ public class RoundResult {
         public String playerName;
         public String cardName;
         public int speed, size, danger;
+        public String imagePath;
+        public String attribution;
         public Reveal(String playerName, Card c) {
             this.playerName = playerName;
             this.cardName = c.getName();
             this.speed = c.getSpeed();
             this.size = c.getSize();
             this.danger = c.getDanger();
+            this.imagePath = c.getImagePath();
+            this.attribution = c.getAttribution();
         }
     }
 }

@@ -208,6 +208,31 @@ function cardElement(reveal, options) {
     media.className = 'card-media';
     media.setAttribute('aria-hidden', 'true');   // decorative until real artwork lands
 
+    if (reveal.imagePath) {
+      const img = document.createElement('img');
+      img.className = 'card-img';
+      img.src = reveal.imagePath;
+      img.alt = reveal.cardName;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      media.appendChild(img);
+
+      let credit = null;
+      if (reveal.attribution) {
+        credit = document.createElement('div');
+        credit.className = 'card-credit';
+        credit.textContent = reveal.attribution;
+        credit.title = reveal.attribution;
+        media.appendChild(credit);
+      }
+
+      img.addEventListener('load', () => media.removeAttribute('aria-hidden'));
+      img.addEventListener('error', () => {
+        img.remove();
+        if (credit) credit.remove();
+      });
+    }
+
     const stats = document.createElement('div');
     stats.className = 'card-stats';
     for (const stat of STATS) {

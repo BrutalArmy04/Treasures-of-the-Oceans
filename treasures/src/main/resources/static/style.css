@@ -266,6 +266,8 @@ button.primary:disabled { opacity: 0.55; cursor: default; }
 .card-media {
   flex: 1 1 auto;
   min-height: 0;
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(circle at 50% 120%, rgba(47, 182, 196, 0.35) 0%, transparent 70%),
     repeating-linear-gradient(180deg, #dceef4 0 8px, #d2e8f0 8px 16px);
@@ -275,6 +277,30 @@ button.primary:disabled { opacity: 0.55; cursor: default; }
 .card-media--back {
   background:
     repeating-linear-gradient(45deg, var(--deep) 0 10px, var(--deep-2) 10px 20px);
+}
+
+.card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-credit {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.56rem;
+  line-height: 1.3;
+  color: var(--foam);
+  background: rgba(4, 20, 31, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .card-stats {

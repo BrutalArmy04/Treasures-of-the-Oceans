@@ -1,61 +1,61 @@
 id,name,speed,size,danger,image_url,description,attribution_text
-0,Great White Shark,58,89,96,/images/0.jpg,,"Elias Levy, CC BY 2.0, via Wikimedia Commons (decupat)"
-1,Whale Shark,18,100,4,/images/1.jpg,,
-2,Hammerhead Shark,62,83,79,/images/2.jpg,,"Stevelaycock21, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-3,Giant Squid,71,94,88,/images/3.jpg,,"Audrey Lacey, CC BY 4.0, via iNaturalist (redimensionat)"
-4,Sailfish,100,58,29,/images/4.jpg,,"出羽雀台, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-5,Black Marlin,96,74,42,/images/5.jpg,,
-6,Swordfish,88,69,67,/images/6.jpg,,"Citron, MathKnight, CC BY-SA 3.0, via Wikimedia Commons (redimensionat)"
-7,Barracuda,86,41,77,/images/7.jpg,,"Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-8,Pufferfish,23,16,84,/images/8.jpg,,"Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-9,Piranha,67,12,91,/images/9.jpg,,"Gregory Moine, CC BY 2.0, via Wikimedia Commons (decupat)"
-10,Lionfish,28,21,86,/images/10.jpg,,"Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons (decupat)"
-11,Blue-Ringed Octopus,39,4,100,/images/11.jpg,,"Rickard Zerpe, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
-12,Electric Eel,46,52,93,/images/12.jpg,,"Steven G. Johnson, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-13,Moray Eel,51,47,73,/images/13.jpg,,"Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-14,Manta Ray,38,86,14,/images/14.jpg,,"Rilando June Lamadjido, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-15,Tuna,76,53,19,/images/15.jpg,,"aes256, CC BY 2.1 jp, via Wikimedia Commons (decupat)"
-16,Clownfish,43,9,6,/images/16.jpg,,"Amada44, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-17,Seahorse,14,6,3,/images/17.jpg,,"Victor Micallef, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-18,Flounder,36,26,11,/images/18.jpg,,"小石川人晃, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-19,Blobfish,4,31,2,/images/19.jpg,,"Rachel Caauwe, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-20,Orca (Killer Whale),64,87,97,/images/20.jpg,,
-21,Blue Whale,33,99,3,/images/21.jpg,,"Carina Gsottbauer, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-22,Sperm Whale,41,96,76,/images/22.jpg,,"Gabriel Barathieu, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
-23,Bottlenose Dolphin,61,42,18,/images/23.jpg,,
-24,Narwhal,49,56,44,/images/24.jpg,,"пресс-служба ПАО ""Газпром нефть"", CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-25,Walrus,29,67,61,/images/25.jpg,,
-26,Leopard Seal,47,49,81,/images/26.jpg,,"Liam Quinn from Canada, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
-27,Manatee,16,62,2,/images/27.jpg,,
-28,Sea Otter,21,14,9,/images/28.jpg,,"Jami430, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-29,Tiger Shark,56,73,91,/images/29.jpg,,"Albert kok, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-30,Bull Shark,46,64,93,/images/30.jpg,,"Albert Kok, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-31,Shortfin Mako Shark,97,54,82,/images/31.jpg,,"Patrick Doll, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-32,Greenland Shark,14,81,38,/images/32.jpg,,"Hemming1952, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-33,Goblin Shark,24,46,58,/images/33.jpg,,"Michigan State University, via USFWS / Wikimedia Commons"
-34,Stingray,32,34,69,/images/34.jpg,,"Ffish.asia, CC BY 4.0, via Wikimedia Commons (decupat)"
-35,Sawfish,36,59,84,/images/35.jpg,,"Fred Hsu, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-36,Colossal Squid,39,92,87,/images/36.jpg,,"Citron, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
-37,Vampire Squid,23,11,16,/images/37.jpg,,
-38,Anglerfish,16,9,51,/images/38.jpg,,"Ryan Somma, CC BY 2.0, via Wikimedia Commons (decupat)"
-39,Gulper Eel,19,16,41,/images/39.jpg,,"David Shale, CC BY 4.0, via Wikimedia Commons (decupat)"
-40,Giant Isopod,11,4,6,/images/40.jpg,,
-41,Oarfish,21,72,4,/images/41.jpg,,"John Barkla, CC BY 4.0, via Wikimedia Commons (decupat)"
-42,Box Jellyfish,9,6,99,/images/42.jpg,,"Guido Gautsch, Mithril, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
-43,Portuguese Man o' War,4,16,86,/images/43.jpg,,"Fernando Losada Rodríguez, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-44,Stonefish,6,9,96,/images/44.jpg,,"Richard Ling, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
-45,Cone Snail,2,3,97,/images/45.jpg,,
-46,Belcher's Sea Snake,26,11,98,/images/46.jpg,,"Rasmussen AR, Murphy JC, Ompi M, Gibbons JW, Uetz P (2011), CC BY 2.5, via Wikimedia Commons (decupat)"
-47,Crown-of-Thorns Starfish,4,14,76,/images/47.jpg,,"Matt Wright, CC BY 2.5, via Wikimedia Commons (redimensionat)"
-48,Saltwater Crocodile,34,71,98,/images/48.jpg,,"H. Zell, CC BY-SA 3.0, via Wikimedia Commons (redimensionat)"
-49,Leatherback Sea Turtle,31,64,14,/images/49.jpg,,
-50,Marine Iguana,19,11,6,/images/50.jpg,,"Enoch Leung, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-51,Ocean Sunfish,11,77,2,/images/51.jpg,,"Fernando Losada Rodríguez, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-52,Goliath Grouper,26,66,49,/images/52.jpg,,"Clinton & Charles Robertson from Del Rio, Texas & College Station, TX, USA, CC BY 2.0, via Wikimedia Commons (decupat)"
-53,Tarpon,51,39,21,/images/53.jpg,,"Daiju Azuma, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-54,Mahi-Mahi,69,31,14,/images/54.jpg,,
-55,Coelacanth,14,34,11,/images/55.jpg,,"Bruce A.S. Henderson, CC BY 4.0, via Wikimedia Commons (decupat)"
-56,Mantis Shrimp,82,4,63,/images/56.jpg,,"Cédric Péneau, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-57,Japanese Spider Crab,14,51,24,/images/57.jpg,,"Macrophyseter, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-58,Giant Clam,2,42,1,/images/58.jpg,,"Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
-59,Cuttlefish,37,14,21,/images/59.jpg,,"Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+0,Great White Shark,58,89,96,/images/0.jpg,"Keeping its body warmer than the surrounding sea helps this shark hunt in cool water. Juveniles eat mostly fish and squid, while larger sharks also gather around seal and sea lion colonies.","Elias Levy, CC BY 2.0, via Wikimedia Commons (decupat)"
+1,Whale Shark,18,100,4,/images/1.jpg,"The world's largest fish is a harmless filter feeder with a checkerboard of light spots and stripes. It gulps water near the surface to strain plankton, crustaceans, and small fish.",
+2,Hammerhead Shark,62,83,79,/images/2.jpg,"Electrical sensors under the great hammerhead's wide, notched head detect prey buried in sand. Stingrays are a favorite meal for this coastal shark with a tall, curved dorsal fin.","Stevelaycock21, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+3,Giant Squid,71,94,88,/images/3.jpg,"Two long feeding tentacles make up two-thirds of a giant squid's length, ending in suckers ringed with teeth. Pockets of ammonia in its body are thought to help it float.","Audrey Lacey, CC BY 4.0, via iNaturalist (redimensionat)"
+4,Sailfish,100,58,29,/images/4.jpg,"A sailfish's first dorsal fin runs most of its length and usually stands taller than its body. Its colors shift when it gets excited, and it hunts fish and squid in warm surface waters.","出羽雀台, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+5,Black Marlin,96,74,42,/images/5.jpg,"The black marlin's rigid pectoral fins stick out and cannot fold flat against its body. In warm Indo-Pacific waters, it uses its stout bill to slash or stun prey, especially small tunas.",
+6,Swordfish,88,69,67,/images/6.jpg,"Adult swordfish have no scales and no teeth in their jaws, so they slash at fish and squid with a long, flat bill. A built-in brain heater helps them hunt in deep, cold water.","Citron, MathKnight, CC BY-SA 3.0, via Wikimedia Commons (redimensionat)"
+7,Barracuda,86,41,77,/images/7.jpg,"Hunting by sight in daylight, the great barracuda uses a jutting jaw and sharp teeth to chop large fish in half. Young shelter in mangroves before moving out to coral reefs and open seas.","Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+8,Pufferfish,23,16,84,/images/8.jpg,"Slow and clumsy, pufferfish gulp water when threatened and can swell to nearly three times their size. Many also carry tetrodotoxin, a poison that can kill a predator.","Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+9,Piranha,67,12,91,/images/9.jpg,"Red-bellied piranhas replace their teeth one side of the jaw at a time, so they can keep feeding. In South American rivers, groups often lie in wait among plants to ambush prey.","Gregory Moine, CC BY 2.0, via Wikimedia Commons (decupat)"
+10,Lionfish,28,21,86,/images/10.jpg,"The red lionfish spreads its wide pectoral fins to corner small fish and crabs before gulping them whole. Armed with venomous spines, this Indo-Pacific fish has also invaded the Atlantic.","Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons (decupat)"
+11,Blue-Ringed Octopus,39,4,100,/images/11.jpg,"Usually pale brown, blue-ringed octopuses flash bright blue markings when alarmed. Shy hunters of shallow Indo-Pacific reefs, they paralyze prey with venom made by salivary bacteria.","Rickard Zerpe, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
+12,Electric Eel,46,52,93,/images/12.jpg,"Not a true eel, this South American freshwater fish must surface often to breathe air. It finds its way through muddy water with weak electric pulses and stuns prey with strong ones.","Steven G. Johnson, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+13,Moray Eel,51,47,73,/images/13.jpg,"Scaleless and lacking pectoral and pelvic fins, moray eels hide in reef crevices by day. Many hunt fish, crabs, and octopuses at night, and they bite people mainly when provoked.","Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+14,Manta Ray,38,86,14,/images/14.jpg,The world's largest ray glides through tropical and temperate seas on wing-like fins. Two lobes in front of its wide mouth channel water in so it can filter out zooplankton.,"Rilando June Lamadjido, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+15,Tuna,76,53,19,/images/15.jpg,The Pacific bluefin can cross an entire ocean in as little as 55 days. It folds its fins against its body to cut drag and swims with its mouth open to push water over its gills.,"aes256, CC BY 2.1 jp, via Wikimedia Commons (decupat)"
+16,Clownfish,43,9,6,/images/16.jpg,"Sheltering among stinging sea anemone tentacles, this small reef fish lives in tight social groups. All start life as males, and the largest turns female if the dominant female dies.","Amada44, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+17,Seahorse,14,6,3,/images/17.jpg,"Armored in bony rings, seahorses swim upright and cling to seagrass with curling tails. They suck tiny crustaceans through tubular snouts, and males incubate the eggs in a pouch.","Victor Micallef, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+18,Flounder,36,26,11,/images/18.jpg,"As a flatfish matures, one eye migrates across its head so both sit on the upper side. Adults lie on their flat blind side, raising protruding eyes to watch while buried in the seabed.","小石川人晃, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+19,Blobfish,4,31,2,/images/19.jpg,"Loose, flabby skin covers this Australian deep-sea fish, and its species name comes from the Latin for withered. It lives near the bottom, 600 to 1,200 meters down.","Rachel Caauwe, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+20,Orca (Killer Whale),64,87,97,/images/20.jpg,"Despite its whale name, the orca belongs to the dolphin family and roams every ocean from the tropics to polar ice. Multi-generational pods often hunt together in coordinated teams.",
+21,Blue Whale,33,99,3,/images/21.jpg,The largest animal known to have ever lived on Earth feeds almost entirely on tiny krill. It gulps vast mouthfuls of seawater and strains out the catch through fringed baleen plates.,"Carina Gsottbauer, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+22,Sperm Whale,41,96,76,/images/22.jpg,"The largest toothed whale has a head one-third of its body length, holding waxy spermaceti oil that helps focus sound. Its single blowhole sits off-center, and it prefers to hunt squid.","Gabriel Barathieu, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
+23,Bottlenose Dolphin,61,42,18,/images/23.jpg,Bottlenose dolphins hunt with high-frequency echolocation and recognize kin by lifelong signature whistles. They live in shifting groups across temperate and tropical waters.,
+24,Narwhal,49,56,44,/images/24.jpg,"A narwhal's ""horn"" is actually a left upper tooth that spirals forward up to three meters, usually in males. This Arctic whale has no dorsal fin and shifts south when winter sea ice forms.","пресс-служба ПАО ""Газпром нефть"", CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+25,Walrus,29,67,61,/images/25.jpg,"Sensitive whiskers help the walrus feel for clams and other food on the dark Arctic seafloor. Neck air pouches keep it afloat while sleeping, and long canine tusks help it haul onto ice.",
+26,Leopard Seal,47,49,81,/images/26.jpg,"Around Antarctic pack ice, the leopard seal hunts alone with a slim, spotted body and wide jaws. Females grow larger than males, and its diet spans krill, fish, penguins, and other seals.","Liam Quinn from Canada, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
+27,Manatee,16,62,2,/images/27.jpg,"The West Indian manatee moves freely between shallow seas, estuaries, and rivers. A low metabolic rate and little insulating fat keep this plant-eating mammal in warm waters.",
+28,Sea Otter,21,14,9,/images/28.jpg,"Lacking thick blubber, the sea otter stays warm in cold Pacific waters with the densest fur of any mammal. It eats sea urchins, crabs, and clams, helping keep coastal kelp forests healthy.","Jami430, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+29,Tiger Shark,56,73,91,/images/29.jpg,"Young tiger sharks wear dark vertical bars that fade with age. With coarsely serrated teeth, this wide-ranging hunter eats almost anything, from sea turtles and seabirds to floating trash.","Albert kok, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+30,Bull Shark,46,64,93,/images/30.jpg,"The stout, blunt-snouted bull shark moves freely between warm coastal seas, estuaries, and rivers. It can swim far inland into fresh water, hunting bony fishes, rays, and smaller sharks.","Albert Kok, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+31,Shortfin Mako Shark,97,54,82,/images/31.jpg,The shortfin mako can reach 70 kilometers per hour in short bursts and leap clear of the water. It crosses entire oceans and hunts fast prey such as tuna and swordfish.,"Patrick Doll, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+32,Greenland Shark,14,81,38,/images/32.jpg,"Even at top speed, the Greenland shark swims slower than three kilometers per hour. It grows less than a centimeter a year, and dating of its eye proteins suggests it can live for centuries.","Hemming1952, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+33,Goblin Shark,24,46,58,/images/33.jpg,"Beneath a long, flat snout packed with electrical sensors, the deep-sea goblin shark hides jaws that shoot rapidly forward. It snaps up fish, squid, and crustaceans near the seafloor.","Michigan State University, via USFWS / Wikimedia Commons"
+34,Stingray,32,34,69,/images/34.jpg,"Wide, flat bodies let stingrays lie partly buried in sand or mud with their eyes on top. Most carry one or more serrated, venomous tail spines used in defense when stepped on or disturbed.","Ffish.asia, CC BY 4.0, via Wikimedia Commons (decupat)"
+35,Sawfish,36,59,84,/images/35.jpg,"A sawfish's long, flat snout is edged with modified scales rather than true teeth. It slashes this saw side to side to stun fish and uncover prey in coastal seas, estuaries, and rivers.","Fred Hsu, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+36,Colossal Squid,39,92,87,/images/36.jpg,"Swiveling hooks arm the tentacles of this Antarctic squid, which was first described from remains found in a sperm whale's stomach. Adults live more than 1,000 meters down.","Citron, CC BY-SA 3.0, via Wikimedia Commons (decupat)"
+37,Vampire Squid,23,11,16,/images/37.jpg,"Neither a vampire nor a true squid, this deep-sea cephalopod catches sinking organic debris on two long filaments in low-oxygen water. Startled, it turns its webbed arms inside out.",
+38,Anglerfish,16,9,51,/images/38.jpg,"An anglerfish carries its own fishing rod: a modified fin spine tipped with a lure. Many deep-sea species light theirs with glowing bacteria, while seafloor relatives flick a frilly one.","Ryan Somma, CC BY 2.0, via Wikimedia Commons (decupat)"
+39,Gulper Eel,19,16,41,/images/39.jpg,"Huge, stretchy jaws let this black deep-sea eel scoop up crustaceans, fish, and squid before expelling seawater through its gills. A small glowing organ tips the end of its long, thin tail.","David Shale, CC BY 4.0, via Wikimedia Commons (decupat)"
+40,Giant Isopod,11,4,6,/images/40.jpg,"The largest known isopod is a 14-legged deep-sea cousin of backyard pillbugs. It roams dark ocean floors scavenging fallen carcasses, using a stretchy gut to pack away rare meals.",
+41,Oarfish,21,72,4,/images/41.jpg,"A red dorsal fin runs the length of this silvery, ribbon-like fish, a likely spark for sea-serpent tales. It floats vertically in deep water, straining krill with a toothless mouth.","John Barkla, CC BY 4.0, via Wikimedia Commons (decupat)"
+42,Box Jellyfish,9,6,99,/images/42.jpg,"Unlike drifting jellies, this clear Indo-Pacific hunter has 24 eyes and actively swims after prey. Up to 60 tentacles can trail three meters, with venom capable of causing cardiac arrest.","Guido Gautsch, Mithril, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
+43,Portuguese Man o' War,4,16,86,/images/43.jpg,"It looks like a jellyfish but is a siphonophore, a colony of specialized clones working as one. It drifts on wind and currents, and can still sting weeks after washing ashore.","Fernando Losada Rodríguez, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+44,Stonefish,6,9,96,/images/44.jpg,"Disguised as encrusted rocks across the Indo-Pacific, stonefishes hold still instead of fleeing. Stepping on their stout dorsal spines squeezes out agonizing, sometimes fatal venom.","Richard Ling, CC BY-SA 2.0, via Wikimedia Commons (decupat)"
+45,Cone Snail,2,3,97,/images/45.jpg,"Cone snails shoot barbed, venom-coated darts like tiny harpoons to paralyze prey before pulling it in. Most hunt worms or snails, while fish-eating species carry venom dangerous to humans.",
+46,Belcher's Sea Snake,26,11,98,/images/46.jpg,"A flattened, paddle-like tail drives this venomous snake through shallow seas from the Gulf of Thailand to Australia. Unlike the egg-laying sea kraits, it gives birth to live young.","Rasmussen AR, Murphy JC, Ompi M, Gibbons JW, Uetz P (2011), CC BY 2.5, via Wikimedia Commons (decupat)"
+47,Crown-of-Thorns Starfish,4,14,76,/images/47.jpg,"Covered in long, venomous spines, this Indo-Pacific sea star carries 8 to 21 arms instead of five. It crawls over reefs and pushes its stomach outside its body to digest living coral polyps.","Matt Wright, CC BY 2.5, via Wikimedia Commons (redimensionat)"
+48,Saltwater Crocodile,34,71,98,/images/48.jpg,"The largest living reptile thrives in rivers, estuaries, and full seawater from India to Australia. A strong swimmer, it can cross wide stretches of open ocean to reach remote islands.","H. Zell, CC BY-SA 3.0, via Wikimedia Commons (redimensionat)"
+49,Leatherback Sea Turtle,31,64,14,/images/49.jpg,"Instead of a hard shell, the world's largest turtle wears tough, rubbery skin over a ridged back. It eats mostly jellyfish and can dive roughly 1,200 meters during long ocean migrations.",
+50,Marine Iguana,19,11,6,/images/50.jpg,"Found only in the Galápagos Islands, this lizard feeds almost entirely on marine algae, and larger ones dive for it. It basks on rocks to warm up and expels excess salt through its nose.","Enoch Leung, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+51,Ocean Sunfish,11,77,2,/images/51.jpg,"Instead of a tail fin, the disc-shaped ocean sunfish has a stubby rudder and flaps tall top and bottom fins to swim. It often drifts on its side at the surface and feeds on jellies.","Fernando Losada Rodríguez, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+52,Goliath Grouper,26,66,49,/images/52.jpg,"This solitary Atlantic grouper defends its cave or wreck with a low rumble from its swim bladder. It ambushes spiny lobsters, stingrays, and young sea turtles, swallowing most prey whole.","Clinton & Charles Robertson from Del Rio, Texas & College Station, TX, USA, CC BY 2.0, via Wikimedia Commons (decupat)"
+53,Tarpon,51,39,21,/images/53.jpg,"Covered in large, bright silver scales, the Atlantic tarpon swims from coastal bays into mangrove lagoons and rivers. It gulps air into its swim bladder to survive in oxygen-poor water.","Daiju Azuma, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+54,Mahi-Mahi,69,31,14,/images/54.jpg,"Also called dolphinfish, mahi-mahi is unrelated to dolphins and matures in just four to five months. Mature males grow a steep bony brow, and adults hunt fish and squid in warm open seas.",
+55,Coelacanth,14,34,11,/images/55.jpg,"Often called a living fossil, this lobe-finned Indian Ocean fish uses a fat-filled swim bladder for buoyancy. Groups rest in deep rocky caves by day, then drift alone to hunt at night.","Bruce A.S. Henderson, CC BY 4.0, via Wikimedia Commons (decupat)"
+56,Mantis Shrimp,82,4,63,/images/56.jpg,"The peacock mantis shrimp can strike at up to 20 meters per second. Each punch lands twice: first the limb, then the collapse of a cavitation bubble. Crabs are its preferred prey.","Cédric Péneau, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+57,Japanese Spider Crab,14,51,24,/images/57.jpg,"The world's largest crab walks Japan's deep seafloor on long legs that can span nearly four meters. Unable to swim, it mostly scavenges decaying fish, algae, and small invertebrates.","Macrophyseter, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+58,Giant Clam,2,42,1,/images/58.jpg,"The largest living bivalve gets food from algae that live inside its own tissues. Once it settles on a shallow reef, it stays in that spot for life, which can last 100 years or more.","Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons (decupat)"
+59,Cuttlefish,37,14,21,/images/59.jpg,"Cuttlefish shift skin color, pattern, and texture within seconds to blend in or signal rivals. Inside sits a gas-filled shell called a cuttlebone that controls buoyancy while they hunt.","Diego Delso, CC BY-SA 4.0, via Wikimedia Commons (decupat)"

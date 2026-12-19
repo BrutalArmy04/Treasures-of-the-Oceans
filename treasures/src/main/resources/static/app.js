@@ -185,7 +185,7 @@ function cardElement(reveal, options) {
   const owner = opts.owner || null;
 
   const card = document.createElement('div');
-  card.className = 'card' + (winner ? ' is-winner' : '') + (faceDown ? ' is-facedown' : '');
+  card.className = 'card' + (winner ? ' is-winner' : '') + (faceDown ? ' is-facedown' : ' is-clickable');
 
   if (faceDown) {
     const blankTitle = document.createElement('div');
@@ -233,6 +233,12 @@ function cardElement(reveal, options) {
       });
     }
 
+    const hint = document.createElement('span');
+    hint.className = 'card-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.textContent = 'i';
+    media.appendChild(hint);
+
     const stats = document.createElement('div');
     stats.className = 'card-stats';
     for (const stat of STATS) {
@@ -257,7 +263,54 @@ function cardElement(reveal, options) {
     foot.textContent = owner;
     card.appendChild(foot);
   }
+
+  if (!faceDown) {
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'card-trigger';
+    trigger.setAttribute('aria-label', 'About ' + reveal.cardName);
+    trigger.addEventListener('click', () => openCardDialog(reveal));
+    card.appendChild(trigger);
+  }
   return card;
+}
+
+function openCardDialog(reveal) {
+  const dialog = $('card-dialog');
+  const title = $('card-dialog-title');
+  const media = $('card-dialog-media');
+  const img = $('card-dialog-img');
+  const description = $('card-dialog-description');
+  const attribution = $('card-dialog-attribution');
+
+  const name = reveal && reveal.cardName ? String(reveal.cardName) : '';
+  const imagePath = reveal && typeof reveal.imagePath === 'string' ? reveal.imagePath.trim() : '';
+  const descText = reveal && typeof reveal.description === 'string' ? reveal.description.trim() : '';
+  const attrText = reveal && typeof reveal.attribution === 'string' ? reveal.attribution.trim() : '';
+
+  title.textContent = name;
+
+  if (imagePath) {
+    img.alt = name;
+    media.hidden = false;
+    if (img.getAttribute('src') === imagePath) {
+      if (img.complete && img.naturalWidth === 0) media.hidden = true;
+    } else {
+      img.src = imagePath;
+    }
+  } else {
+    media.hidden = true;
+    img.removeAttribute('src');
+    img.alt = '';
+  }
+
+  description.textContent = descText;
+  description.hidden = !descText;
+
+  attribution.textContent = attrText;
+  attribution.hidden = !attrText;
+
+  if (!dialog.open) dialog.showModal();
 }
 
 /* ----------------------------------------------------------- table render */
@@ -638,6 +691,17 @@ $('start-btn').addEventListener('click', onStart);
 $('new-game-btn').addEventListener('click', onNewGame);
 $('error-dismiss').addEventListener('click', clearError);
 $('next-round-btn').addEventListener('click', onNextRound);
+$('card-dialog-close').addEventListener('click', () => $('card-dialog').close());
+let pressedOnBackdrop = false;
+$('card-dialog').addEventListener('pointerdown', (event) => {
+  pressedOnBackdrop = event.target === $('card-dialog');
+});
+$('card-dialog').addEventListener('click', (event) => {
+  if (pressedOnBackdrop && event.target === $('card-dialog')) $('card-dialog').close();
+});
+$('card-dialog-img').addEventListener('error', () => {
+  if ($('card-dialog-img').getAttribute('src')) $('card-dialog-media').hidden = true;
+});
 
 // Setup and table controls are two views of the same two state fields.
 $('bot-mode').addEventListener('change', (e) => { state.botMode = e.target.value; syncBotControls(); });

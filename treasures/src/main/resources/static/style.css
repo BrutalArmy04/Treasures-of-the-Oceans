@@ -235,7 +235,7 @@ button.primary:disabled { opacity: 0.55; cursor: default; }
 .card {
   position: relative;
   width: 168px;
-  aspect-ratio: 5 / 7;      /* fixed shape: adding artwork later must not reflow */
+  aspect-ratio: 5 / 7;      /* fixed shape: loading the image must not reflow */
   display: flex;
   flex-direction: column;
   background: var(--card-face);
@@ -262,8 +262,8 @@ button.primary:disabled { opacity: 0.55; cursor: default; }
   justify-content: center;
 }
 
-/* Reserved slot for the future Card.imagePath artwork. Sized by flex, so dropping an
-   image element in here changes nothing about the surrounding layout. */
+/* Slot for the card image. Sized by flex, so the image changes nothing about the
+   surrounding layout. */
 .card-media {
   flex: 1 1 auto;
   min-height: 0;

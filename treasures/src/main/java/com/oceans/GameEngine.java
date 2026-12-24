@@ -39,6 +39,11 @@ public class GameEngine {
         if (config == null || config.getPlayers() == null || config.getPlayers().size() < 2) {
             throw new IllegalArgumentException("A game needs at least 2 players.");
         }
+        for (PlayerConfig pc : config.getPlayers()) {
+            if (pc == null || pc.getType() == null) {
+                throw new IllegalArgumentException("Every player needs a type.");
+            }
+        }
         int numberOfPlayers = config.getPlayers().size();
 
         ArrayList<Card> masterDeck = DeckFactory.returnDeck();

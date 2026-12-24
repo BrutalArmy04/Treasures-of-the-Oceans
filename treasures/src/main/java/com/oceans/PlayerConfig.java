@@ -1,6 +1,6 @@
 package com.oceans;
 
-// One seat at the table. Maps directly to JSON from the frontend later.
+// One seat at the table. Maps directly to JSON from the frontend.
 public class PlayerConfig {
     private PlayerType type;
     private String name;

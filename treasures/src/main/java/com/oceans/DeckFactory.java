@@ -23,14 +23,14 @@ import java.util.Set;
  *
  * Columns are located by NAME from the header row, not by position, so extra columns can be
  * added to the CSV without touching this class. Required: id, name, speed, size, danger.
- * Optional: image_url, description, attribution_text - all blank in the seed for now, filled
- * in later by the image pipeline and the lore pass.
+ * Optional: image_url, description, attribution_text - may be blank (e.g. no attribution for
+ * public domain images).
  *
  * Anything malformed fails loudly at load rather than silently producing a short or wrong
  * deck: a missing file, a missing required column, a non-numeric stat, a blank name or a
  * duplicate id all throw.
  *
- * Stat ceilings are held by Sailfish (Speed 100), Whale Shark (Size 100) and Blue-Ringed
+ * Stat ceilings are held by Sailfish (Speed 100), Blue Whale (Size 100) and Blue-Ringed
  * Octopus (Danger 100); these were flagged inline in the old hand-written list.
  */
 public class DeckFactory
@@ -186,7 +186,7 @@ public class DeckFactory
 
     /**
      * Split one CSV line. Handles double-quoted fields containing commas and doubled ("")
-     * quotes - the lore descriptions that land in this file later will contain commas.
+     * quotes - the lore descriptions in this file contain commas.
      */
     private static List<String> splitCsvLine(String line)
     {

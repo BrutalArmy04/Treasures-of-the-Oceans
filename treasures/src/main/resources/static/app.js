@@ -173,9 +173,9 @@ function updateDeckHelp() {
 /* ------------------------------------------------------------ card render */
 
 /**
- * One playing card. `reveal` is a Reveal: {playerName, cardName, speed, size, danger}.
- * The media block is a fixed slot held open for the artwork a future Card.imagePath will
- * supply - filling it in later must not reflow anything around it.
+ * One playing card. `reveal` is a Reveal: {playerName, cardName, speed, size, danger,
+ * imagePath, description, attribution}. The media block has a fixed size, so loading the
+ * image does not move anything around it.
  */
 function cardElement(reveal, options) {
   const opts = options || {};
@@ -206,7 +206,7 @@ function cardElement(reveal, options) {
 
     const media = document.createElement('div');
     media.className = 'card-media';
-    media.setAttribute('aria-hidden', 'true');   // decorative until real artwork lands
+    media.setAttribute('aria-hidden', 'true');   // hidden from screen readers until the image loads
 
     if (reveal.imagePath) {
       const img = document.createElement('img');

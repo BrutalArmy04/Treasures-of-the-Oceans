@@ -349,8 +349,9 @@ function render() {
   /* what just happened */
   const note = $('round-note');
   if (round) {
-    const war = round.war ? ' - WAR! tied players replayed' : '';
-    const won = round.winnerName ? round.winnerName + ' takes the pile' : 'unresolved';
+    const war = round.war && round.winnerName ? ' - WAR! tied players replayed' : '';
+    const won = round.winnerName ? round.winnerName + ' takes the pile'
+                                 : 'tied players had no cards left to replay';
     note.textContent = round.chooserName + ' played ' + round.stat + ' - ' + won + war;
   } else {
     note.textContent = 'No cards played yet.';

@@ -29,6 +29,7 @@ const state = {
   roster: [],      // [{name, human}] captured at creation, in seat order
   busy: false,     // single in-flight guard: no two requests, no two loops
   loopToken: 0,    // bumped to abandon a loop that is still awaiting a delay
+  needsSync: false,
 
   // Bot pacing. Both the setup screen and the live table control read and write
   // exactly these two fields - there is no parallel copy - and the play loop reads
@@ -86,9 +87,22 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 const $ = (id) => document.getElementById(id);
 
-function showError(message) {
+function showError(message, action) {
   $('error-text').textContent = message;
+  $('error-retry').hidden = action !== 'retry';
+  $('error-new-game').hidden = action !== 'new-game';
+  $('error-dismiss').hidden = !!action;
   $('error-strip').hidden = false;
+}
+
+function showGameFailure(error) {
+  state.needsSync = true;
+  if (error.status === 404) {
+    showError('This game no longer exists on the server. Please start a new one.', 'new-game');
+  } else {
+    showError(error.message, 'retry');
+  }
+  renderControls();
 }
 
 function clearError() {
@@ -447,6 +461,7 @@ function renderControls() {
     choiceArea.hidden = true;
     setStatButtons(false);
     $('next-round-btn').hidden = true;
+    $('quit-area').hidden = true;
     return;
   }
 
@@ -458,14 +473,16 @@ function renderControls() {
 
   choiceArea.hidden = false;                 // it also carries the live bot controls now
   $('stat-choice').hidden = !humanTurn;
-  setStatButtons(humanTurn && !state.busy);
+  $('quit-area').hidden = false;
+  const locked = state.busy || state.needsSync;
+  setStatButtons(humanTurn && !locked);
 
   // Only ever on a bot's turn in manual mode. On the human's turn the stat buttons
   // are the way forward, so Next round must not be offered as a second route.
   const offerNext = botTurn && state.botMode === 'manual';
   const nextBtn = $('next-round-btn');
   nextBtn.hidden = !offerNext;
-  nextBtn.disabled = !offerNext || state.busy;
+  nextBtn.disabled = !offerNext || locked;
 
   syncBotControls();
 }
@@ -514,7 +531,7 @@ function setBotSpeed(speed) {
  * In manual mode this is a no-op that just repaints; onNextRound() does the stepping.
  */
 async function playLoop() {
-  if (state.busy) return;
+  if (state.busy || state.needsSync) return;
   if (!shouldAdvance()) { renderControls(); return; }   // park on "Next round", or repaint
 
   state.busy = true;
@@ -535,10 +552,10 @@ async function playLoop() {
       if (token !== state.loopToken) return;
     }
   } catch (error) {
-    showError(error.message);
+    if (token === state.loopToken) showGameFailure(error);
     return;
   } finally {
-    state.busy = false;
+    if (token === state.loopToken) state.busy = false;
   }
 
   if (token !== state.loopToken || !state.view) return;
@@ -551,7 +568,7 @@ async function playLoop() {
  * called out of turn, and `busy` plus the explicit disable make a double-click a no-op.
  */
 async function onNextRound() {
-  if (state.busy) return;
+  if (state.busy || state.needsSync) return;
   if (!state.view || state.view.status !== 'AWAITING_NEXT_ROUND') return;
 
   state.busy = true;
@@ -565,10 +582,10 @@ async function onNextRound() {
     clearError();
     render();
   } catch (error) {
-    showError(error.message);
+    if (token === state.loopToken) showGameFailure(error);
     return;
   } finally {
-    state.busy = false;
+    if (token === state.loopToken) state.busy = false;
   }
 
   if (token !== state.loopToken) return;
@@ -580,7 +597,7 @@ async function onNextRound() {
 }
 
 async function onChooseStat(stat) {
-  if (state.busy) return;
+  if (state.busy || state.needsSync) return;
   if (!state.view || state.view.status !== 'AWAITING_PLAYER_CHOICE') return;
 
   state.busy = true;
@@ -588,16 +605,41 @@ async function onChooseStat(stat) {
   const token = state.loopToken;
 
   try {
-    state.view = await api('POST', '/api/games/' + state.gameId + '/choose', { stat: stat });
+    const next = await api('POST', '/api/games/' + state.gameId + '/choose', { stat: stat });
     if (token !== state.loopToken) return;
+    state.view = next;
     clearError();
     render();
   } catch (error) {
-    showError(error.message);
-    setStatButtons(true);
+    if (token === state.loopToken) showGameFailure(error);
     return;
   } finally {
-    state.busy = false;
+    if (token === state.loopToken) state.busy = false;
+  }
+
+  if (token !== state.loopToken) return;
+  if (state.view.status === 'GAME_OVER') showGameOver();
+  else playLoop();
+}
+
+async function onRetry() {
+  if (state.busy || !state.needsSync) return;
+
+  state.busy = true;
+  const token = state.loopToken;
+
+  try {
+    const current = await api('GET', '/api/games/' + state.gameId);
+    if (token !== state.loopToken) return;
+    state.view = current;
+    state.needsSync = false;
+    clearError();
+    render();
+  } catch (error) {
+    if (token === state.loopToken) showGameFailure(error);
+    return;
+  } finally {
+    if (token === state.loopToken) state.busy = false;
   }
 
   if (token !== state.loopToken) return;
@@ -611,6 +653,11 @@ function showGameOver() {
   const winner = state.view ? state.view.winnerName : null;
   $('winner-line').textContent = winner ? winner + ' wins' : 'Nobody wins - a draw';
   $('gameover').hidden = false;
+}
+
+function setQuitConfirm(open) {
+  $('quit-btn').hidden = open;
+  $('quit-confirm').hidden = !open;
 }
 
 async function onStart() {
@@ -666,12 +713,14 @@ async function onNewGame() {
   state.view = null;
   state.roster = [];
   state.busy = false;
+  state.needsSync = false;
 
   $('gameover').hidden = true;
   $('table-screen').hidden = true;
   $('setup').hidden = false;
   $('table-cards').innerHTML = '';
   $('roster').innerHTML = '';
+  setQuitConfirm(false);
   clearError();
 
   if (finished) {
@@ -690,6 +739,11 @@ $('deck-size').addEventListener('input', updateDeckHelp);
 $('start-btn').addEventListener('click', onStart);
 $('new-game-btn').addEventListener('click', onNewGame);
 $('error-dismiss').addEventListener('click', clearError);
+$('error-retry').addEventListener('click', onRetry);
+$('error-new-game').addEventListener('click', onNewGame);
+$('quit-btn').addEventListener('click', () => { setQuitConfirm(true); $('quit-no').focus(); });
+$('quit-no').addEventListener('click', () => { setQuitConfirm(false); $('quit-btn').focus(); });
+$('quit-yes').addEventListener('click', onNewGame);
 $('next-round-btn').addEventListener('click', onNextRound);
 $('card-dialog-close').addEventListener('click', () => $('card-dialog').close());
 let pressedOnBackdrop = false;

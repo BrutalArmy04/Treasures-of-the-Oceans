@@ -95,6 +95,29 @@ main { max-width: 940px; margin: 0 auto; }
   cursor: pointer;
 }
 
+.quiet-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.9rem;
+  color: var(--foam);
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.quit-area { margin-top: 1.25rem; text-align: right; }
+
+.quit-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.quit-confirm[hidden] { display: none; }
+
 /* ---------------------------------------------------------------- panel */
 
 .panel {

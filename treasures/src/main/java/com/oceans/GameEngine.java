@@ -164,6 +164,7 @@ public class GameEngine {
         if (winners.size() == 1) {
             for (Player p : activePlayers) p.observeTable(pile);
             Player winner = winners.get(0);
+            Collections.shuffle(pile);
             winner.winCards(pile);
             turnPlayerIndex = activePlayers.indexOf(winner);
             result.winnerName = winner.getName();

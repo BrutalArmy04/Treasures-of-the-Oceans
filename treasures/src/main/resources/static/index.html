@@ -16,6 +16,8 @@
 <!-- Error strip: every failed fetch surfaces its ApiError.message here rather than the console. -->
 <div id="error-strip" class="error-strip" role="alert" hidden>
   <span id="error-text"></span>
+  <button type="button" id="error-retry" class="quiet-btn" hidden>Retry</button>
+  <button type="button" id="error-new-game" class="quiet-btn" hidden>New game</button>
   <button type="button" id="error-dismiss" class="error-dismiss" aria-label="Dismiss">&times;</button>
 </div>
 
@@ -111,6 +113,15 @@
 
     <h3 class="roster-heading">Players</h3>
     <ul id="roster" class="roster"></ul>
+
+    <div id="quit-area" class="quit-area">
+      <button type="button" id="quit-btn" class="quiet-btn">Quit game</button>
+      <div id="quit-confirm" class="quit-confirm" role="group" aria-labelledby="quit-question" hidden>
+        <span id="quit-question">Quit this game? It cannot be resumed.</span>
+        <button type="button" id="quit-yes" class="quiet-btn">Yes, quit</button>
+        <button type="button" id="quit-no" class="quiet-btn">Keep playing</button>
+      </div>
+    </div>
 
   </section>
 

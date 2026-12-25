@@ -20,6 +20,7 @@ const BOT_DELAYS_MS = { slow: 1600, normal: 900, fast: 400 };
 const DEFAULT_BOT_MODE = 'manual';
 const DEFAULT_BOT_SPEED = 'normal';
 const STATS = ['Speed', 'Size', 'Danger'];
+const REQUEST_TIMEOUT_MS = 15000;
 
 /* ------------------------------------------------------------------ state */
 
@@ -51,22 +52,25 @@ class ApiFailure extends Error {
 
 /** fetch + JSON, turning any non-2xx into an ApiFailure carrying the server's message. */
 async function api(method, path, body) {
-  const options = { method, headers: {} };
+  const signal = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  const options = { method, headers: {}, signal };
   if (body !== undefined) {
     options.headers['Content-Type'] = 'application/json';
     options.body = JSON.stringify(body);
   }
 
   let response;
+  let text;
   try {
     response = await fetch(path, options);
+    if (response.status === 204) return null;
+    text = await response.text();
   } catch (networkError) {
-    throw new ApiFailure('Could not reach the server. Is it still running?', 0);
+    throw new ApiFailure(signal.aborted
+      ? 'The server took too long to respond. Please try again.'
+      : 'Could not reach the server. Is it still running?', 0);
   }
 
-  if (response.status === 204) return null;
-
-  const text = await response.text();
   let data = null;
   if (text) {
     try { data = JSON.parse(text); } catch (ignored) { /* leave null; handled below */ }

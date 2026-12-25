@@ -39,12 +39,12 @@ public class GameController {
     @ResponseStatus(HttpStatus.CREATED)
     public CreateGameResponse create(@RequestBody GameConfig config) {
         String id = manager.createGame(config);
-        return new CreateGameResponse(id, manager.get(id).getState());
+        return new CreateGameResponse(id, manager.withGame(id, GameEngine::getState));
     }
 
     @GetMapping("/{id}")
     public GameStateView state(@PathVariable String id) {
-        return manager.get(id).getState();
+        return manager.withGame(id, GameEngine::getState);
     }
 
     /**
@@ -53,16 +53,18 @@ public class GameController {
      */
     @PostMapping("/{id}/advance")
     public GameStateView advance(@PathVariable String id) {
-        GameEngine engine = manager.get(id);
-        engine.advance();
-        return engine.getState();
+        return manager.withGame(id, engine -> {
+            engine.advance();
+            return engine.getState();
+        });
     }
 
     @PostMapping("/{id}/choose")
     public GameStateView choose(@PathVariable String id, @RequestBody ChooseRequest request) {
-        GameEngine engine = manager.get(id);
-        engine.chooseStat(request.stat());
-        return engine.getState();
+        return manager.withGame(id, engine -> {
+            engine.chooseStat(request.stat());
+            return engine.getState();
+        });
     }
 
     @DeleteMapping("/{id}")

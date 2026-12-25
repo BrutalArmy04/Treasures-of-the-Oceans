@@ -24,6 +24,9 @@ import java.util.LinkedList;
  */
 public class GameEngine {
 
+    private static final int MAX_PLAYERS = 4;
+    private static final int MAX_NAME_LENGTH = 40;
+
     private final ArrayList<Player> activePlayers = new ArrayList<>();
     private final HashMap<Player, Card> tableMap = new HashMap<>();
     private final ArrayList<Card> pile = new ArrayList<>();   // the cards staked this round
@@ -39,9 +42,16 @@ public class GameEngine {
         if (config == null || config.getPlayers() == null || config.getPlayers().size() < 2) {
             throw new IllegalArgumentException("A game needs at least 2 players.");
         }
+        if (config.getPlayers().size() > MAX_PLAYERS) {
+            throw new IllegalArgumentException("A game can have at most " + MAX_PLAYERS + " players.");
+        }
         for (PlayerConfig pc : config.getPlayers()) {
             if (pc == null || pc.getType() == null) {
                 throw new IllegalArgumentException("Every player needs a type.");
+            }
+            if (pc.getName() != null && pc.getName().trim().length() > MAX_NAME_LENGTH) {
+                throw new IllegalArgumentException(
+                    "Player names can have at most " + MAX_NAME_LENGTH + " characters.");
             }
         }
         int numberOfPlayers = config.getPlayers().size();
@@ -49,12 +59,11 @@ public class GameEngine {
         ArrayList<Card> masterDeck = DeckFactory.returnDeck();
         Collections.shuffle(masterDeck);
 
-        int requested = config.getDeckSize();
-        if (requested < numberOfPlayers) {
+        int deckSize = Math.min(config.getDeckSize(), masterDeck.size());
+        if (deckSize < numberOfPlayers) {
             throw new IllegalArgumentException(
-                "deckSize (" + requested + ") must be at least the number of players (" + numberOfPlayers + ").");
+                "deckSize (" + deckSize + ") must be at least the number of players (" + numberOfPlayers + ").");
         }
-        int deckSize = Math.min(requested, masterDeck.size());
         ArrayList<Card> chosen = new ArrayList<>(masterDeck.subList(0, deckSize));
 
         int cardsPerPlayer = chosen.size() / numberOfPlayers;

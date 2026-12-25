@@ -152,7 +152,7 @@ main { max-width: 940px; margin: 0 auto; }
   color: var(--muted);
 }
 
-select, input[type="text"], input[type="number"] {
+select, input[type="text"], input[type="number"], input[type="search"] {
   font: inherit;
   color: var(--ink);
   background: var(--foam);
@@ -221,6 +221,36 @@ button.primary {
 
 button.primary:hover:not(:disabled) { filter: brightness(1.08); }
 button.primary:disabled { opacity: 0.55; cursor: default; }
+
+.setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.codex-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.2rem;
+}
+
+.codex-header h2 { margin: 0; }
+
+.codex-status { margin-bottom: 1rem; min-height: 1.2rem; overflow-wrap: anywhere; }
+
+.codex-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
 
 /* ---------------------------------------------------------------- table */
 
@@ -726,6 +756,23 @@ button.primary:disabled { opacity: 0.55; cursor: default; }
 }
 
 .card-dialog-attribution[hidden] { display: none; }
+
+.card-dialog-links {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+.card-dialog-links[hidden] { display: none; }
+
+.card-dialog-links a { color: var(--teal-bright); }
+
+.card-dialog-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 /* --------------------------------------------------------------- narrow */
 

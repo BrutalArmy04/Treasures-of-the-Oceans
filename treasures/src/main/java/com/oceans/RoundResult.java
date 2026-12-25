@@ -18,6 +18,8 @@ public class RoundResult {
         public String imagePath;
         public String description;
         public String attribution;
+        public String sourceUrl;
+        public String licenseUrl;
         public Reveal(String playerName, Card c) {
             this.playerName = playerName;
             this.cardName = c.getName();
@@ -27,6 +29,8 @@ public class RoundResult {
             this.imagePath = c.getImagePath();
             this.description = c.getDescription();
             this.attribution = c.getAttribution();
+            this.sourceUrl = c.getSourceUrl();
+            this.licenseUrl = c.getLicenseUrl();
         }
     }
 }

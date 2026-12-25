@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -23,8 +24,8 @@ import java.util.Set;
  *
  * Columns are located by NAME from the header row, not by position, so extra columns can be
  * added to the CSV without touching this class. Required: id, name, speed, size, danger.
- * Optional: image_url, description, attribution_text - may be blank (e.g. no attribution for
- * public domain images).
+ * Optional: image_url, description, attribution_text, source_url, license_url - may be
+ * blank (e.g. no attribution for public domain images).
  *
  * Anything malformed fails loudly at load rather than silently producing a short or wrong
  * deck: a missing file, a missing required column, a non-numeric stat, a blank name or a
@@ -45,6 +46,8 @@ public class DeckFactory
     private static final String COL_IMAGE       = "image_url";
     private static final String COL_DESCRIPTION = "description";
     private static final String COL_ATTRIBUTION = "attribution_text";
+    private static final String COL_SOURCE      = "source_url";
+    private static final String COL_LICENSE     = "license_url";
 
     /** Parsed once; every returnDeck() hands back a fresh shuffled copy of it. */
     private static List<Card> template = null;
@@ -54,6 +57,13 @@ public class DeckFactory
         ArrayList<Card> deck = new ArrayList<>(loadTemplate());
         Collections.shuffle(deck);
         return deck;
+    }
+
+    public static List<Card> allCards()
+    {
+        List<Card> cards = new ArrayList<>(loadTemplate());
+        cards.sort(Comparator.comparingInt(Card::getId));
+        return cards;
     }
 
     private static synchronized List<Card> loadTemplate()
@@ -150,7 +160,9 @@ public class DeckFactory
         return new Card(id, name, speed, size, danger,
                         optional(fields, columns, COL_IMAGE),
                         optional(fields, columns, COL_DESCRIPTION),
-                        optional(fields, columns, COL_ATTRIBUTION));
+                        optional(fields, columns, COL_ATTRIBUTION),
+                        optional(fields, columns, COL_SOURCE),
+                        optional(fields, columns, COL_LICENSE));
     }
 
     private static String required(List<String> fields, Map<String, Integer> columns,

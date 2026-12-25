@@ -1,7 +1,7 @@
 /*
  * Treasures of the Oceans - browser client.
  *
- * The server engine is a state machine; this file is a thin driver for it. Every
+ * The server engine is a state machine; this file is a thin driver for it. Every game
  * response carries a `status`, and that status alone decides what may be called next:
  *
  *   AWAITING_NEXT_ROUND    -> POST /advance   (and only then)
@@ -90,6 +90,7 @@ const $ = (id) => document.getElementById(id);
 function showError(message, action) {
   $('error-text').textContent = message;
   $('error-retry').hidden = action !== 'retry';
+  $('error-codex-retry').hidden = action !== 'codex-retry';
   $('error-new-game').hidden = action !== 'new-game';
   $('error-dismiss').hidden = !!action;
   $('error-strip').hidden = false;
@@ -188,7 +189,8 @@ function updateDeckHelp() {
 
 /**
  * One playing card. `reveal` is a Reveal: {playerName, cardName, speed, size, danger,
- * imagePath, description, attribution}. The media block has a fixed size, so loading the
+ * imagePath, description, attribution, sourceUrl, licenseUrl}, or a Codex card, which has
+ * no playerName. The media block has a fixed size, so loading the
  * image does not move anything around it.
  */
 function cardElement(reveal, options) {
@@ -289,6 +291,14 @@ function cardElement(reveal, options) {
   return card;
 }
 
+function setDialogLink(id, url) {
+  const link = $(id);
+  const href = typeof url === 'string' ? url.trim() : '';
+  link.hidden = !href;
+  if (href) link.href = href;
+  else link.removeAttribute('href');
+}
+
 function openCardDialog(reveal) {
   const dialog = $('card-dialog');
   const title = $('card-dialog-title');
@@ -323,6 +333,10 @@ function openCardDialog(reveal) {
 
   attribution.textContent = attrText;
   attribution.hidden = !attrText;
+
+  setDialogLink('card-dialog-source', reveal && reveal.sourceUrl);
+  setDialogLink('card-dialog-license', reveal && reveal.licenseUrl);
+  $('card-dialog-links').hidden = $('card-dialog-source').hidden && $('card-dialog-license').hidden;
 
   if (!dialog.open) dialog.showModal();
 }
@@ -688,6 +702,7 @@ async function onStart() {
   state.botSpeed = BOT_DELAYS_MS[$('bot-speed').value] ? $('bot-speed').value : DEFAULT_BOT_SPEED;
 
   $('start-btn').disabled = true;
+  $('codex-btn').disabled = true;
   try {
     const created = await api('POST', '/api/games', config);
     state.gameId = created.gameId;
@@ -703,6 +718,7 @@ async function onStart() {
     showError(error.message);           // e.g. 400 "A game needs at least 2 players."
   } finally {
     $('start-btn').disabled = false;
+    $('codex-btn').disabled = false;
   }
 }
 
@@ -733,6 +749,74 @@ async function onNewGame() {
   }
 }
 
+const codex = { entries: null, loading: false };
+
+function renderCodex() {
+  const status = $('codex-status');
+  const grid = $('codex-grid');
+  if (!codex.entries) {
+    status.textContent = codex.loading ? 'Loading cards...' : '';
+    return;
+  }
+
+  const query = $('codex-search').value.trim();
+  const needle = query.toLowerCase().replace(/\u2019/g, "'");
+  const sort = $('codex-sort').value;
+  const byName = (a, b) => a.card.cardName.localeCompare(b.card.cardName, 'en');
+  const byStat = (a, b) => b.card[sort] - a.card[sort] || byName(a, b);
+
+  const shown = codex.entries
+    .filter((entry) => entry.card.cardName.toLowerCase().includes(needle))
+    .sort(sort === 'name' ? byName : byStat);
+
+  grid.replaceChildren(...shown.map((entry) => entry.item));
+  status.textContent = shown.length
+    ? shown.length + (shown.length === 1 ? ' card' : ' cards')
+    : 'No cards match "' + query + '".';
+}
+
+async function loadCodex() {
+  if (codex.entries || codex.loading) return;
+
+  codex.loading = true;
+  renderCodex();
+  try {
+    const cards = await api('GET', '/api/cards');
+    if (!Array.isArray(cards)) throw new ApiFailure('The card list could not be read.', 0);
+    codex.entries = cards.map((card) => {
+      const item = document.createElement('li');
+      item.appendChild(cardElement(card));
+      return { card: card, item: item };
+    });
+  } catch (error) {
+    if (!$('codex').hidden) showError(error.message, 'codex-retry');
+  } finally {
+    codex.loading = false;
+    renderCodex();
+  }
+}
+
+function openCodex() {
+  clearError();
+  $('setup').hidden = true;
+  $('codex').hidden = false;
+  $('codex-title').focus();
+  loadCodex();
+}
+
+function closeCodex() {
+  clearError();
+  $('codex').hidden = true;
+  $('setup').hidden = false;
+  $('codex-btn').focus();
+}
+
+function onCodexRetry() {
+  clearError();
+  $('codex-title').focus();
+  loadCodex();
+}
+
 /* ------------------------------------------------------------------ wiring */
 
 $('player-count').addEventListener('change', renderSeats);
@@ -742,6 +826,11 @@ $('new-game-btn').addEventListener('click', onNewGame);
 $('error-dismiss').addEventListener('click', clearError);
 $('error-retry').addEventListener('click', onRetry);
 $('error-new-game').addEventListener('click', onNewGame);
+$('error-codex-retry').addEventListener('click', onCodexRetry);
+$('codex-btn').addEventListener('click', openCodex);
+$('codex-back').addEventListener('click', closeCodex);
+$('codex-search').addEventListener('input', renderCodex);
+$('codex-sort').addEventListener('change', renderCodex);
 $('quit-btn').addEventListener('click', () => { setQuitConfirm(true); $('quit-no').focus(); });
 $('quit-no').addEventListener('click', () => { setQuitConfirm(false); $('quit-btn').focus(); });
 $('quit-yes').addEventListener('click', onNewGame);

@@ -17,6 +17,7 @@
 <div id="error-strip" class="error-strip" role="alert" hidden>
   <span id="error-text"></span>
   <button type="button" id="error-retry" class="quiet-btn" hidden>Retry</button>
+  <button type="button" id="error-codex-retry" class="quiet-btn" hidden>Try again</button>
   <button type="button" id="error-new-game" class="quiet-btn" hidden>New game</button>
   <button type="button" id="error-dismiss" class="error-dismiss" aria-label="Dismiss">&times;</button>
 </div>
@@ -64,7 +65,36 @@
     <p class="helper setup-helper">Manual steps one bot round per click. Auto plays them for you.
        Either can be changed mid-game from the table.</p>
 
-    <button type="button" id="start-btn" class="primary">Start game</button>
+    <div class="setup-actions">
+      <button type="button" id="start-btn" class="primary">Start game</button>
+      <button type="button" id="codex-btn" class="quiet-btn">Codex</button>
+    </div>
+  </section>
+
+  <section id="codex" class="panel" aria-labelledby="codex-title" hidden>
+    <div class="codex-header">
+      <h2 id="codex-title" tabindex="-1">Codex</h2>
+      <button type="button" id="codex-back" class="quiet-btn">Back to setup</button>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="codex-search">Search by name</label>
+        <input type="search" id="codex-search" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="codex-sort">Sort by</label>
+        <select id="codex-sort">
+          <option value="name" selected>Name</option>
+          <option value="speed">Speed</option>
+          <option value="size">Size</option>
+          <option value="danger">Danger</option>
+        </select>
+      </div>
+    </div>
+
+    <p id="codex-status" class="helper codex-status" role="status"></p>
+    <ul id="codex-grid" class="codex-grid" role="list"></ul>
   </section>
 
   <!-- ============================ TABLE ============================ -->
@@ -147,6 +177,10 @@
     </div>
     <p id="card-dialog-description" class="card-dialog-description" hidden></p>
     <p id="card-dialog-attribution" class="card-dialog-attribution" hidden></p>
+    <p id="card-dialog-links" class="card-dialog-links" hidden>
+      <a id="card-dialog-source" target="_blank" rel="noopener noreferrer" hidden>Image source</a>
+      <a id="card-dialog-license" target="_blank" rel="noopener noreferrer" hidden>License</a>
+    </p>
   </div>
 </dialog>
 

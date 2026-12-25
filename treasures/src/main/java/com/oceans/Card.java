@@ -3,10 +3,11 @@ package com.oceans;
 public class Card{
     private String name;
     private int id, speed, size, danger;
-    private String imagePath, description, attribution;
+    private String imagePath, description, attribution, sourceUrl, licenseUrl;
 
     public Card(int id, String name, int speed, int size, int danger,
-                String imagePath, String description, String attribution)
+                String imagePath, String description, String attribution,
+                String sourceUrl, String licenseUrl)
     {
         this.id = id;
         this.speed = speed;
@@ -16,6 +17,8 @@ public class Card{
         this.imagePath = imagePath;
         this.description = description;
         this.attribution = attribution;
+        this.sourceUrl = sourceUrl;
+        this.licenseUrl = licenseUrl;
     }
 
     public String getName()
@@ -34,6 +37,10 @@ public class Card{
     {return this.description;}
     public String getAttribution()
     {return this.attribution;}
+    public String getSourceUrl()
+    {return this.sourceUrl;}
+    public String getLicenseUrl()
+    {return this.licenseUrl;}
 
     @Override
     public String toString() {

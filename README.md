@@ -12,6 +12,7 @@ Every card has three stats: **Speed**, **Size** and **Danger**. You play blind: 
 - Bot turns played one click at a time or automatically, at three speeds
 - A photo or illustration for every species, with a description and image credit in a details panel
 - Recovery after connection errors: the page reloads the real game state from the server
+- A Codex for browsing, searching and sorting all 60 cards
 
 ## Run it locally
 
@@ -53,9 +54,10 @@ The game engine is a state machine that never waits for input. Each request move
 | `POST` | `/api/games/{id}/advance` | Play a bot's round, or start a human's turn |
 | `POST` | `/api/games/{id}/choose` | Play the stat a human chose |
 | `DELETE` | `/api/games/{id}` | Delete the game |
+| `GET` | `/api/cards` | List all species for the Codex |
 
-- **Blind play is enforced on the server.** A card is sent to the browser only after its round has been played.
-- **Card data lives in a CSV file.** `fish_seed.csv` holds the stats, descriptions, image paths and credits, so adding a species needs no Java changes.
+- **Blind play is enforced on the server.** The API never reveals which card a player holds until its round has been played.
+- **Card data lives in a CSV file.** `fish_seed.csv` holds the stats, descriptions, image paths, credits and links, so adding a species needs no Java changes.
 - **Games are kept in memory.** Restarting the server ends them.
 
 ### Do smarter bots win more?

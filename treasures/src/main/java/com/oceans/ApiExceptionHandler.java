@@ -2,6 +2,7 @@ package com.oceans;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -38,6 +39,14 @@ public class ApiExceptionHandler {
     @ExceptionHandler(TooManyGamesException.class)
     public ResponseEntity<ApiError> handleTooManyGames(TooManyGamesException ex) {
         return build(HttpStatus.SERVICE_UNAVAILABLE, ex);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiError> handleUnreadableBody(HttpMessageNotReadableException ex) {
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(status)
+                .body(new ApiError(status.value(), status.getReasonPhrase(),
+                        "The request body is missing or invalid."));
     }
 
     private ResponseEntity<ApiError> build(HttpStatus status, RuntimeException ex) {

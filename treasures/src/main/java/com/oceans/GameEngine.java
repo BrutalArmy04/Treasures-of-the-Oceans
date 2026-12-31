@@ -3,6 +3,7 @@ package com.oceans;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedList;
 
 /**
@@ -81,10 +82,14 @@ public class GameEngine {
             totalDanger += c.getDanger();
         }
 
+        HashSet<String> usedNames = new HashSet<>();
         for (int i = 0; i < numberOfPlayers; i++) {
             PlayerConfig pc = config.getPlayers().get(i);
             String name = (pc.getName() == null || pc.getName().trim().isEmpty())
                     ? "Player " + (i + 1) : pc.getName().trim();
+            if (!usedNames.add(name)) {
+                throw new IllegalArgumentException("Player names must be different ('" + name + "' is used twice).");
+            }
             Deck hand = new Deck(hands.get(i));
 
             switch (pc.getType()) {

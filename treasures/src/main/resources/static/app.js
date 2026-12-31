@@ -20,6 +20,7 @@ const BOT_DELAYS_MS = { slow: 1600, normal: 900, fast: 400 };
 const DEFAULT_BOT_MODE = 'manual';
 const DEFAULT_BOT_SPEED = 'normal';
 const STATS = ['Speed', 'Size', 'Danger'];
+const MAX_DECK_SIZE = 60;
 const REQUEST_TIMEOUT_MS = 15000;
 
 /* ------------------------------------------------------------------ state */
@@ -114,17 +115,20 @@ function clearError() {
   $('error-strip').hidden = true;
 }
 
-/**
- * The last card each player put down.
- * A war recurses server-side and APPENDS to the same reveals list, so a player can
- * appear more than once; the later entry is the card that actually stands.
- */
-function lastRevealPerPlayer(round) {
-  const byPlayer = new Map();
-  if (round && Array.isArray(round.reveals)) {
-    for (const reveal of round.reveals) byPlayer.set(reveal.playerName, reveal);
+function revealsBySeat(round) {
+  const bySeat = new Map();
+  let step = 0;
+  let seen = new Set();
+  for (const reveal of (round && round.reveals) || []) {
+    if (seen.has(reveal.playerName)) {
+      step++;
+      seen = new Set();
+    }
+    seen.add(reveal.playerName);
+    if (!bySeat.has(reveal.playerName)) bySeat.set(reveal.playerName, []);
+    bySeat.get(reveal.playerName).push({ reveal: reveal, step: step });
   }
-  return byPlayer;
+  return { bySeat: bySeat, lastStep: step };
 }
 
 /* --------------------------------------------------------------- setup UI */
@@ -182,11 +186,19 @@ function readSeats() {
 
 function updateDeckHelp() {
   const count = Number($('player-count').value);
-  const size = Number($('deck-size').value);
+  const size = Math.min(Number($('deck-size').value), MAX_DECK_SIZE);
   const each = Number.isFinite(size) && size >= count ? Math.floor(size / count) : 0;
   $('deck-help').textContent =
     'Between ' + count + ' and 60 cards (at least one per player). '
     + (each ? each + ' cards each; any remainder is left out of play.' : '');
+}
+
+function normalizeDeckSize() {
+  const input = $('deck-size');
+  const count = Number($('player-count').value);
+  const size = Math.floor(Number(input.value)) || 0;
+  input.value = String(Math.min(MAX_DECK_SIZE, Math.max(count, size)));
+  updateDeckHelp();
 }
 
 /* ------------------------------------------------------------ card render */
@@ -205,7 +217,8 @@ function cardElement(reveal, options) {
   const owner = opts.owner || null;
 
   const card = document.createElement('div');
-  card.className = 'card' + (winner ? ' is-winner' : '') + (faceDown ? ' is-facedown' : ' is-clickable');
+  card.className = 'card' + (winner ? ' is-winner' : '') + (opts.earlier ? ' is-earlier' : '')
+    + (faceDown ? ' is-facedown' : ' is-clickable');
 
   if (faceDown) {
     const blankTitle = document.createElement('div');
@@ -352,7 +365,7 @@ function render() {
   if (!view) return;
 
   const round = view.lastRound;
-  const played = lastRevealPerPlayer(round);
+  const played = revealsBySeat(round);
 
   /* turn banner */
   const banner = $('turn-banner');
@@ -379,18 +392,22 @@ function render() {
   const table = $('table-cards');
   table.innerHTML = '';
   for (const seat of state.roster) {
-    const reveal = played.get(seat.name);
+    const reveals = played.bySeat.get(seat.name);
     const stillIn = view.players.some((p) => p.name === seat.name);
 
     const slot = document.createElement('div');
     slot.className = 'table-slot' + (stillIn ? '' : ' is-out');
 
-    if (reveal) {
-      slot.appendChild(cardElement(reveal, {
-        winner: !!round && reveal.playerName === round.winnerName,
-        playedStat: round ? round.stat : null,
-        owner: seat.name
-      }));
+    if (reveals) {
+      for (const entry of reveals) {
+        const earlier = entry.step < played.lastStep;
+        slot.appendChild(cardElement(entry.reveal, {
+          winner: !earlier && seat.name === round.winnerName,
+          earlier: earlier,
+          playedStat: round.stat,
+          owner: seat.name
+        }));
+      }
     } else {
       slot.appendChild(cardElement(null, { faceDown: true, owner: seat.name }));
     }
@@ -825,6 +842,7 @@ function onCodexRetry() {
 
 $('player-count').addEventListener('change', renderSeats);
 $('deck-size').addEventListener('input', updateDeckHelp);
+$('deck-size').addEventListener('change', normalizeDeckSize);
 $('start-btn').addEventListener('click', onStart);
 $('new-game-btn').addEventListener('click', onNewGame);
 $('error-dismiss').addEventListener('click', clearError);
